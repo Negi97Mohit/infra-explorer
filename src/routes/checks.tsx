@@ -1,10 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useSuspenseQuery } from "@tanstack/react-query";
-import { useState } from "react";
-import { ShieldCheck, AlertTriangle, CheckCircle2, XCircle, RefreshCw, Play, Clock } from "lucide-react";
-import { validationQueryOptions } from "@/lib/queries";
+import { useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
+import {
+  ShieldCheck,
+  AlertTriangle,
+  CheckCircle2,
+  XCircle,
+  RefreshCw,
+  Play,
+  Clock,
+} from "lucide-react";
+import { snapshotQueryOptions, validationQueryOptions } from "@/lib/queries";
+import { refreshSnapshot } from "@/lib/pipeline.functions";
 import { cn } from "@/lib/utils";
-import { CRIC_ADAPTER_HEALTH, INGESTION_QUALITY_LOG } from "@/lib/pipeline/cric-demo";
 import type { ValidationCheck } from "@/lib/pipeline/validation";
 
 const TITLE = "Quality & Pipeline Audit — CERN CRIC Technical POC";
@@ -12,8 +20,12 @@ const DESC =
   "Operational integrity, data quality sanitization log, adapter health and pipeline validation for WLCG multi-source federation.";
 
 export const Route = createFileRoute("/checks")({
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(validationQueryOptions),
+  loader: async ({ context }) => {
+    await Promise.all([
+      context.queryClient.ensureQueryData(snapshotQueryOptions),
+      context.queryClient.ensureQueryData(validationQueryOptions),
+    ]);
+  },
   head: () => ({
     meta: [
       { title: TITLE },
@@ -28,28 +40,40 @@ export const Route = createFileRoute("/checks")({
 });
 
 function ChecksPage() {
+  const queryClient = useQueryClient();
+  const { data: snapshot } = useSuspenseQuery(snapshotQueryOptions);
   const { data: report } = useSuspenseQuery(validationQueryOptions);
   const [isRunning, setIsRunning] = useState(false);
-  const [pipelineStep, setPipelineStep] = useState<string>("");
-  const [lastRefreshed, setLastRefreshed] = useState<string>("2026-09-05 08:05:00 UTC");
+  const [runError, setRunError] = useState<string | null>(null);
 
-  function triggerPipelineRun() {
+  const qualityFindings = useMemo(
+    () =>
+      snapshot.records
+        .flatMap((r) =>
+          r.quality.map((q, idx) => ({
+            id: `${r.source_id}-${q.field}-${idx}`,
+            source: r.provider.toUpperCase(),
+            recordId: `${r.name} (${r.source_id})`,
+            issueType: q.field,
+            description: q.message,
+            level: q.level,
+          })),
+        )
+        .slice(0, 50),
+    [snapshot.records],
+  );
+
+  async function triggerPipelineRun() {
     setIsRunning(true);
-    setPipelineStep("1/4 Ingesting live feeds from GOCDB REST and BDII LDAP...");
-    setTimeout(() => {
-      setPipelineStep("2/4 Validating schemas & sanitizing whitespace anomalies...");
-      setTimeout(() => {
-        setPipelineStep("3/4 Calculating SiteMatcher evidence weights (+85 verified)...");
-        setTimeout(() => {
-          setPipelineStep("4/4 Generating ReconciledSite canonical snapshot & audit logs...");
-          setTimeout(() => {
-            setIsRunning(false);
-            setPipelineStep("");
-            setLastRefreshed(new Date().toISOString().replace("T", " ").substring(0, 19) + " UTC");
-          }, 600);
-        }, 600);
-      }, 600);
-    }, 600);
+    setRunError(null);
+    try {
+      await refreshSnapshot();
+      await queryClient.invalidateQueries({ queryKey: ["wlcg"] });
+    } catch (err) {
+      setRunError(err instanceof Error ? err.message : String(err));
+    } finally {
+      setIsRunning(false);
+    }
   }
 
   return (
@@ -63,9 +87,9 @@ function ChecksPage() {
           Quality & Pipeline <em className="font-normal italic text-accent">Audit</em>
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
-          Real distributed infrastructure data is never perfectly clean. This audit view demonstrates proactive
-          sanitization (such as GOCDB Record #42 whitespace handling), adapter collector health, and formal invariant
-          validation across the catalogue.
+          Real distributed infrastructure data is never perfectly clean. This audit view
+          demonstrates proactive sanitization (such as GOCDB Record #42 whitespace handling),
+          adapter collector health, and formal invariant validation across the catalogue.
         </p>
       </header>
 
@@ -80,19 +104,24 @@ function ChecksPage() {
               Multi-Source Pipeline Orchestrator
             </h2>
             <p className="text-xs text-muted-foreground mt-0.5">
-              Simulates automated ingestion, data quality validation, and explainable reconciliation.
+              Triggers live server-side ingestion from GOCDB &amp; OSG (plus BDII snapshot/bridge),
+              validation, and reconciliation.
             </p>
           </div>
           <div className="flex items-center gap-3">
             {isRunning ? (
               <div className="flex items-center gap-2 text-xs font-semibold text-accent bg-accent/10 px-3 py-1.5 rounded border border-accent/20 animate-pulse">
                 <span className="h-2 w-2 rounded-full bg-accent animate-ping" />
-                {pipelineStep}
+                Refreshing live feeds on server...
               </div>
             ) : (
-              <div className="text-xs text-muted-foreground flex items-center gap-1">
+              <div
+                className="text-xs text-muted-foreground flex items-center gap-1"
+                suppressHydrationWarning
+              >
                 <Clock className="h-3 w-3" />
-                Last verified: <span className="font-mono font-semibold text-foreground">{lastRefreshed}</span>
+                Last built:{" "}
+                <span className="font-mono font-semibold text-foreground">{snapshot.built_at}</span>
               </div>
             )}
             <button
@@ -101,21 +130,39 @@ function ChecksPage() {
               className="inline-flex items-center gap-1.5 px-4 py-2 bg-foreground text-background hover:bg-foreground/90 disabled:opacity-50 text-xs font-semibold uppercase tracking-wider rounded transition-colors cursor-pointer"
             >
               <Play className="h-3.5 w-3.5" />
-              {isRunning ? "Executing..." : "Trigger Pipeline Run"}
+              {isRunning ? "Executing..." : "Refresh Live Pipeline"}
             </button>
           </div>
         </div>
 
+        {runError ? (
+          <div className="p-3 border border-destructive/40 bg-destructive/10 text-xs text-destructive rounded">
+            Refresh failed: {runError}
+          </div>
+        ) : null}
+
         {/* Adapters Health Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
-          {CRIC_ADAPTER_HEALTH.map((adapter) => (
-            <div key={adapter.provider} className="p-3.5 border border-rule bg-background rounded space-y-2">
+          {snapshot.providers.map((adapter) => (
+            <div
+              key={adapter.provider}
+              className="p-3.5 border border-rule bg-background rounded space-y-2"
+            >
               <div className="flex justify-between items-center">
                 <span className="font-mono text-xs font-bold text-foreground uppercase tracking-wider">
                   {adapter.label}
                 </span>
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                  {adapter.status.toUpperCase()}
+                <span
+                  className={cn(
+                    "px-2 py-0.5 rounded text-[10px] font-bold",
+                    adapter.status === "healthy"
+                      ? "bg-emerald-100 text-emerald-800"
+                      : adapter.status === "degraded"
+                        ? "bg-amber-100 text-amber-800"
+                        : "bg-rose-100 text-rose-800",
+                  )}
+                >
+                  {adapter.status.toUpperCase()} · {adapter.mode.toUpperCase()}
                 </span>
               </div>
               <div className="font-mono text-[11px] text-muted-foreground truncate">
@@ -124,12 +171,15 @@ function ChecksPage() {
               <div className="flex justify-between items-center text-xs pt-1 border-t border-rule/60">
                 <span className="text-muted-foreground">Ingested:</span>
                 <span className="font-mono font-bold text-foreground">
-                  {adapter.record_count} records ({adapter.latency_ms}ms)
+                  {adapter.record_count} records
+                  {adapter.latency_ms !== null ? ` (${adapter.latency_ms}ms)` : ""}
                 </span>
               </div>
-              <div className="text-[11px] text-muted-foreground bg-card p-2 rounded border border-rule/40">
-                {adapter.note}
-              </div>
+              {adapter.note ? (
+                <div className="text-[11px] text-muted-foreground bg-card p-2 rounded border border-rule/40">
+                  {adapter.note}
+                </div>
+              ) : null}
             </div>
           ))}
         </div>
@@ -144,7 +194,8 @@ function ChecksPage() {
             Ingestion Data Quality &amp; Sanitization Log
           </h2>
           <p className="text-xs text-muted-foreground">
-            Real production anomalies caught and sanitized during collector execution without dropping sites.
+            Real production anomalies caught and sanitized during collector execution without
+            dropping sites.
           </p>
         </div>
 
@@ -153,27 +204,42 @@ function ChecksPage() {
             <tr>
               <th className="p-3 border-b border-rule">Catalogue</th>
               <th className="p-3 border-b border-rule">Target Record</th>
-              <th className="p-3 border-b border-rule">Issue Category</th>
-              <th className="p-3 border-b border-rule">Observed Infrastructure Anomaly</th>
-              <th className="p-3 border-b border-rule">Pipeline Remediation</th>
-              <th className="p-3 border-b border-rule text-right">Resolution</th>
+              <th className="p-3 border-b border-rule">Field</th>
+              <th className="p-3 border-b border-rule">Observed Finding</th>
+              <th className="p-3 border-b border-rule text-right">Severity</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-rule">
-            {INGESTION_QUALITY_LOG.map((log) => (
-              <tr key={log.id} className="hover:bg-accent/5 transition-colors">
-                <td className="p-3 font-mono font-bold text-foreground">{log.source}</td>
-                <td className="p-3 font-mono text-accent">{log.recordId}</td>
-                <td className="p-3 font-semibold text-foreground">{log.issueType}</td>
-                <td className="p-3 text-muted-foreground">{log.description}</td>
-                <td className="p-3 text-foreground font-medium">{log.actionTaken}</td>
-                <td className="p-3 text-right">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">
-                    {log.status}
-                  </span>
+            {qualityFindings.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="p-4 text-center text-muted-foreground">
+                  No ingestion quality findings recorded in the current snapshot.
                 </td>
               </tr>
-            ))}
+            ) : (
+              qualityFindings.map((log) => (
+                <tr key={log.id} className="hover:bg-accent/5 transition-colors">
+                  <td className="p-3 font-mono font-bold text-foreground">{log.source}</td>
+                  <td className="p-3 font-mono text-accent">{log.recordId}</td>
+                  <td className="p-3 font-mono font-semibold text-foreground">{log.issueType}</td>
+                  <td className="p-3 text-muted-foreground">{log.description}</td>
+                  <td className="p-3 text-right">
+                    <span
+                      className={cn(
+                        "px-2 py-0.5 rounded text-[10px] font-bold uppercase",
+                        log.level === "error"
+                          ? "bg-rose-100 text-rose-800"
+                          : log.level === "warning"
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-emerald-100 text-emerald-800",
+                      )}
+                    >
+                      {log.level}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            )}
           </tbody>
         </table>
       </section>
@@ -188,7 +254,8 @@ function ChecksPage() {
               Formal Invariant Checks
             </h2>
             <p className="text-xs text-muted-foreground">
-              Server-side verification answering whether records were dropped, duplicated, or merged without evidence.
+              Server-side verification answering whether records were dropped, duplicated, or merged
+              without evidence.
             </p>
           </div>
           <div className="flex gap-2">

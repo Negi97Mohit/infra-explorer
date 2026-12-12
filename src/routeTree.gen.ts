@@ -15,11 +15,20 @@ import { Route as ApiRouteImport } from './routes/api'
 import { Route as ChecksRouteImport } from './routes/checks'
 import { Route as DataRouteImport } from './routes/data'
 import { Route as DataFlowRouteImport } from './routes/data-flow'
+import { Route as DiscoverRouteImport } from './routes/discover'
+import { Route as EvaluationRouteImport } from './routes/evaluation'
 import { Route as GuideRouteImport } from './routes/guide'
 import { Route as LearnRouteImport } from './routes/learn'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as ReconciliationRouteImport } from './routes/reconciliation'
+import { Route as SavedRouteImport } from './routes/saved'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as SitesRouteImport } from './routes/sites'
+import { Route as SourcesRouteImport } from './routes/sources'
+import { Route as AuthorsIdRouteImport } from './routes/authors.$id'
+import { Route as CollaborationsNameRouteImport } from './routes/collaborations.$name'
+import { Route as InstitutionsIdRouteImport } from './routes/institutions.$id'
+import { Route as PapersIdRouteImport } from './routes/papers.$id'
 import { Route as SitesIndexRouteImport } from './routes/sites.index'
 import { Route as SitesIdRouteImport } from './routes/sites.$id'
 
@@ -53,6 +62,16 @@ const DataFlowRoute = DataFlowRouteImport.update({
   path: '/data-flow',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DiscoverRoute = DiscoverRouteImport.update({
+  id: '/discover',
+  path: '/discover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EvaluationRoute = EvaluationRouteImport.update({
+  id: '/evaluation',
+  path: '/evaluation',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuideRoute = GuideRouteImport.update({
   id: '/guide',
   path: '/guide',
@@ -73,9 +92,44 @@ const ReconciliationRoute = ReconciliationRouteImport.update({
   path: '/reconciliation',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SavedRoute = SavedRouteImport.update({
+  id: '/saved',
+  path: '/saved',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitesRoute = SitesRouteImport.update({
   id: '/sites',
   path: '/sites',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SourcesRoute = SourcesRouteImport.update({
+  id: '/sources',
+  path: '/sources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsIdRoute = AuthorsIdRouteImport.update({
+  id: '/authors/$id',
+  path: '/authors/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CollaborationsNameRoute = CollaborationsNameRouteImport.update({
+  id: '/collaborations/$name',
+  path: '/collaborations/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InstitutionsIdRoute = InstitutionsIdRouteImport.update({
+  id: '/institutions/$id',
+  path: '/institutions/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PapersIdRoute = PapersIdRouteImport.update({
+  id: '/papers/$id',
+  path: '/papers/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitesIndexRoute = SitesIndexRouteImport.update({
@@ -96,11 +150,20 @@ export interface FileRoutesByFullPath {
   '/checks': typeof ChecksRoute
   '/data': typeof DataRoute
   '/data-flow': typeof DataFlowRoute
+  '/discover': typeof DiscoverRoute
+  '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
   '/learn': typeof LearnRoute
   '/map': typeof MapRoute
   '/reconciliation': typeof ReconciliationRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
   '/sites': typeof SitesRouteWithChildren
+  '/sources': typeof SourcesRoute
+  '/authors/$id': typeof AuthorsIdRoute
+  '/collaborations/$name': typeof CollaborationsNameRoute
+  '/institutions/$id': typeof InstitutionsIdRoute
+  '/papers/$id': typeof PapersIdRoute
   '/sites/$id': typeof SitesIdRoute
   '/sites/': typeof SitesIndexRoute
 }
@@ -111,10 +174,19 @@ export interface FileRoutesByTo {
   '/checks': typeof ChecksRoute
   '/data': typeof DataRoute
   '/data-flow': typeof DataFlowRoute
+  '/discover': typeof DiscoverRoute
+  '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
   '/learn': typeof LearnRoute
   '/map': typeof MapRoute
   '/reconciliation': typeof ReconciliationRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
+  '/sources': typeof SourcesRoute
+  '/authors/$id': typeof AuthorsIdRoute
+  '/collaborations/$name': typeof CollaborationsNameRoute
+  '/institutions/$id': typeof InstitutionsIdRoute
+  '/papers/$id': typeof PapersIdRoute
   '/sites/$id': typeof SitesIdRoute
   '/sites': typeof SitesIndexRoute
 }
@@ -126,11 +198,20 @@ export interface FileRoutesById {
   '/checks': typeof ChecksRoute
   '/data': typeof DataRoute
   '/data-flow': typeof DataFlowRoute
+  '/discover': typeof DiscoverRoute
+  '/evaluation': typeof EvaluationRoute
   '/guide': typeof GuideRoute
   '/learn': typeof LearnRoute
   '/map': typeof MapRoute
   '/reconciliation': typeof ReconciliationRoute
+  '/saved': typeof SavedRoute
+  '/search': typeof SearchRoute
   '/sites': typeof SitesRouteWithChildren
+  '/sources': typeof SourcesRoute
+  '/authors/$id': typeof AuthorsIdRoute
+  '/collaborations/$name': typeof CollaborationsNameRoute
+  '/institutions/$id': typeof InstitutionsIdRoute
+  '/papers/$id': typeof PapersIdRoute
   '/sites/$id': typeof SitesIdRoute
   '/sites/': typeof SitesIndexRoute
 }
@@ -143,11 +224,20 @@ export interface FileRouteTypes {
     | '/checks'
     | '/data'
     | '/data-flow'
+    | '/discover'
+    | '/evaluation'
     | '/guide'
     | '/learn'
     | '/map'
     | '/reconciliation'
+    | '/saved'
+    | '/search'
     | '/sites'
+    | '/sources'
+    | '/authors/$id'
+    | '/collaborations/$name'
+    | '/institutions/$id'
+    | '/papers/$id'
     | '/sites/$id'
     | '/sites/'
   fileRoutesByTo: FileRoutesByTo
@@ -158,10 +248,19 @@ export interface FileRouteTypes {
     | '/checks'
     | '/data'
     | '/data-flow'
+    | '/discover'
+    | '/evaluation'
     | '/guide'
     | '/learn'
     | '/map'
     | '/reconciliation'
+    | '/saved'
+    | '/search'
+    | '/sources'
+    | '/authors/$id'
+    | '/collaborations/$name'
+    | '/institutions/$id'
+    | '/papers/$id'
     | '/sites/$id'
     | '/sites'
   id:
@@ -172,11 +271,20 @@ export interface FileRouteTypes {
     | '/checks'
     | '/data'
     | '/data-flow'
+    | '/discover'
+    | '/evaluation'
     | '/guide'
     | '/learn'
     | '/map'
     | '/reconciliation'
+    | '/saved'
+    | '/search'
     | '/sites'
+    | '/sources'
+    | '/authors/$id'
+    | '/collaborations/$name'
+    | '/institutions/$id'
+    | '/papers/$id'
     | '/sites/$id'
     | '/sites/'
   fileRoutesById: FileRoutesById
@@ -188,11 +296,20 @@ export interface RootRouteChildren {
   ChecksRoute: typeof ChecksRoute
   DataRoute: typeof DataRoute
   DataFlowRoute: typeof DataFlowRoute
+  DiscoverRoute: typeof DiscoverRoute
+  EvaluationRoute: typeof EvaluationRoute
   GuideRoute: typeof GuideRoute
   LearnRoute: typeof LearnRoute
   MapRoute: typeof MapRoute
   ReconciliationRoute: typeof ReconciliationRoute
+  SavedRoute: typeof SavedRoute
+  SearchRoute: typeof SearchRoute
   SitesRoute: typeof SitesRouteWithChildren
+  SourcesRoute: typeof SourcesRoute
+  AuthorsIdRoute: typeof AuthorsIdRoute
+  CollaborationsNameRoute: typeof CollaborationsNameRoute
+  InstitutionsIdRoute: typeof InstitutionsIdRoute
+  PapersIdRoute: typeof PapersIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -239,6 +356,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DataFlowRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/discover': {
+      id: '/discover'
+      path: '/discover'
+      fullPath: '/discover'
+      preLoaderRoute: typeof DiscoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evaluation': {
+      id: '/evaluation'
+      path: '/evaluation'
+      fullPath: '/evaluation'
+      preLoaderRoute: typeof EvaluationRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guide': {
       id: '/guide'
       path: '/guide'
@@ -267,11 +398,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReconciliationRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/saved': {
+      id: '/saved'
+      path: '/saved'
+      fullPath: '/saved'
+      preLoaderRoute: typeof SavedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sites': {
       id: '/sites'
       path: '/sites'
       fullPath: '/sites'
       preLoaderRoute: typeof SitesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sources': {
+      id: '/sources'
+      path: '/sources'
+      fullPath: '/sources'
+      preLoaderRoute: typeof SourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors/$id': {
+      id: '/authors/$id'
+      path: '/authors/$id'
+      fullPath: '/authors/$id'
+      preLoaderRoute: typeof AuthorsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/collaborations/$name': {
+      id: '/collaborations/$name'
+      path: '/collaborations/$name'
+      fullPath: '/collaborations/$name'
+      preLoaderRoute: typeof CollaborationsNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/institutions/$id': {
+      id: '/institutions/$id'
+      path: '/institutions/$id'
+      fullPath: '/institutions/$id'
+      preLoaderRoute: typeof InstitutionsIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/papers/$id': {
+      id: '/papers/$id'
+      path: '/papers/$id'
+      fullPath: '/papers/$id'
+      preLoaderRoute: typeof PapersIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sites/': {
@@ -310,11 +490,20 @@ const rootRouteChildren: RootRouteChildren = {
   ChecksRoute: ChecksRoute,
   DataRoute: DataRoute,
   DataFlowRoute: DataFlowRoute,
+  DiscoverRoute: DiscoverRoute,
+  EvaluationRoute: EvaluationRoute,
   GuideRoute: GuideRoute,
   LearnRoute: LearnRoute,
   MapRoute: MapRoute,
   ReconciliationRoute: ReconciliationRoute,
+  SavedRoute: SavedRoute,
+  SearchRoute: SearchRoute,
   SitesRoute: SitesRouteWithChildren,
+  SourcesRoute: SourcesRoute,
+  AuthorsIdRoute: AuthorsIdRoute,
+  CollaborationsNameRoute: CollaborationsNameRoute,
+  InstitutionsIdRoute: InstitutionsIdRoute,
+  PapersIdRoute: PapersIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

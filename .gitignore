@@ -31,3 +31,16 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Python & Local Environment
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+data/
+*.db
+*.sqlite3

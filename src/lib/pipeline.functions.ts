@@ -28,6 +28,12 @@ export const getSnapshot = createServerFn({ method: "GET" }).handler(async () =>
   return await getOrBuild();
 });
 
+/** Force a live rebuild of the WLCG snapshot, bypassing the 60s cache. */
+export const refreshSnapshot = createServerFn({ method: "POST" }).handler(async () => {
+  cached = null;
+  return await getOrBuild();
+});
+
 /** Lightweight provider-health summary (no records/sites shipped). */
 export const getProviders = createServerFn({ method: "GET" }).handler(async () => {
   const snapshot = await getOrBuild();
@@ -39,18 +45,14 @@ export const getSite = createServerFn({ method: "GET" })
   .validator((data: { canonical_id: string }) => data)
   .handler(async ({ data }) => {
     const snapshot = await getOrBuild();
-    const site = snapshot.sites.find(
-      (s) => s.canonical_id === data.canonical_id,
-    );
+    const site = snapshot.sites.find((s) => s.canonical_id === data.canonical_id);
     if (!site) return null;
     return site;
   });
 
 export type GetSnapshotResult = Snapshot;
 export type GetProvidersResult = ProviderHealth[];
-export type GetSiteResult = ReturnType<typeof getSite> extends Promise<infer T>
-  ? T
-  : never;
+export type GetSiteResult = ReturnType<typeof getSite> extends Promise<infer T> ? T : never;
 export type SiteRecord = ProviderRecord;
 
 /**

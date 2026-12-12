@@ -1,19 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
-import { Search, ArrowUpDown, ShieldCheck, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import {
+  Search,
+  ArrowUpDown,
+  ShieldCheck,
+  ChevronLeft,
+  ChevronRight,
+  SlidersHorizontal,
+} from "lucide-react";
 import { snapshotQueryOptions } from "@/lib/queries";
 import { ConfidenceBadge } from "@/components/confidence-badge";
 import { ProviderBadges } from "@/components/provider-badge";
 import { InfoTip } from "@/components/info-tip";
 import { SiteDrawer } from "@/components/site-drawer";
 import { cn } from "@/lib/utils";
-import type { ConfidenceBand, ReconciledSite } from "@/lib/pipeline/models";
-import { DEMO_CANONICAL_SITES, CRIC_SUMMARY_METRICS } from "@/lib/pipeline/cric-demo";
+import type { ProviderId, ReconciledSite } from "@/lib/pipeline/models";
 
 export const Route = createFileRoute("/sites/")({
-  loader: ({ context }) =>
-    context.queryClient.ensureQueryData(snapshotQueryOptions),
+  loader: ({ context }) => context.queryClient.ensureQueryData(snapshotQueryOptions),
   head: () => ({
     meta: [
       { title: "Global Sites Catalogue — CERN CRIC Technical POC" },
@@ -49,13 +54,16 @@ function SitesPage() {
   const [page, setPage] = useState(1);
   const PAGE_SIZE = 25;
 
-  // Ensure demo canonical sites (such as verified IISAS-Bratislava and OSG Tier-1) are present
-  const allSites = useMemo(() => {
-    const live = snapshot.sites;
-    const existingIds = new Set(live.map((s) => s.canonical_id));
-    const toAdd = DEMO_CANONICAL_SITES.filter((s) => !existingIds.has(s.canonical_id));
-    return [...toAdd, ...live];
-  }, [snapshot.sites]);
+  const allSites = snapshot.sites;
+
+  const gocdbCount = snapshot.providers.find((p) => p.provider === "gocdb")?.record_count ?? 0;
+  const bdiiProvider = snapshot.providers.find((p) => p.provider === "bdii");
+  const bdiiCount = bdiiProvider?.record_count ?? 0;
+  const osgCount = snapshot.providers.find((p) => p.provider === "osg")?.record_count ?? 0;
+  const reconciledCount = allSites.filter((s) => s.providers.length > 1).length;
+  const highConfidenceCount = allSites.filter(
+    (s) => s.providers.length > 1 && s.confidence === "HIGH",
+  ).length;
 
   const countries = useMemo(() => {
     const list = Array.from(new Set(allSites.map((s) => s.country).filter(Boolean))) as string[];
@@ -79,7 +87,7 @@ function SitesPage() {
     if (sourceFilter === "reconciled") {
       result = result.filter((s) => s.providers.length > 1);
     } else if (sourceFilter !== "all") {
-      result = result.filter((s) => s.providers.includes(sourceFilter as any));
+      result = result.filter((s) => s.providers.includes(sourceFilter as ProviderId));
     }
 
     if (countryFilter !== "all") {
@@ -135,29 +143,25 @@ function SitesPage() {
             GOCDB Sites Discovered
           </div>
           <div className="text-2xl font-black font-display text-foreground mt-0.5">
-            {CRIC_SUMMARY_METRICS.gocdbSitesDiscovered}
+            {gocdbCount}
           </div>
           <div className="text-[10px] text-muted-foreground">Production REST/XML API</div>
         </div>
 
         <div className="p-3 border-l-4 border-l-purple-600 border border-rule bg-card rounded">
           <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
-            BDII Live Endpoints
+            BDII {bdiiProvider?.mode === "live" ? "Live" : "Snapshot"} Entries
           </div>
-          <div className="text-2xl font-black font-display text-foreground mt-0.5">
-            {CRIC_SUMMARY_METRICS.bdiiLiveEndpoints}
-          </div>
-          <div className="text-[10px] text-muted-foreground">GLUE2 LDAP Query (o=glue)</div>
+          <div className="text-2xl font-black font-display text-foreground mt-0.5">{bdiiCount}</div>
+          <div className="text-[10px] text-muted-foreground">GLUE2 LDAP Schema (o=glue)</div>
         </div>
 
         <div className="p-3 border-l-4 border-l-amber-600 border border-rule bg-card rounded">
           <div className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
             OSG Topology Feed
           </div>
-          <div className="text-2xl font-black font-display text-foreground mt-0.5">
-            {CRIC_SUMMARY_METRICS.osgResourcesReady}
-          </div>
-          <div className="text-[10px] text-muted-foreground">2.33 MB XML Resource Hierarchy</div>
+          <div className="text-2xl font-black font-display text-foreground mt-0.5">{osgCount}</div>
+          <div className="text-[10px] text-muted-foreground">Live XML Resource Hierarchy</div>
         </div>
 
         <div className="p-3 border-l-4 border-l-emerald-600 border border-rule bg-card rounded">
@@ -165,9 +169,11 @@ function SitesPage() {
             Multi-Source Reconciled
           </div>
           <div className="text-2xl font-black font-display text-emerald-600 mt-0.5">
-            1 (IISAS)
+            {reconciledCount}
           </div>
-          <div className="text-[10px] text-emerald-600 font-medium">85/100 Score Match Verified</div>
+          <div className="text-[10px] text-emerald-600 font-medium">
+            {highConfidenceCount} High Confidence Matches
+          </div>
         </div>
       </div>
 
@@ -177,8 +183,8 @@ function SitesPage() {
           Global Sites <em className="font-normal italic text-accent">Catalogue</em>
         </h1>
         <p className="text-xs text-muted-foreground">
-          Showing {filtered.length} of {allSites.length} computing sites unified across WLCG catalogues.
-          Click &quot;Inspect Provenance&quot; on any site to audit its source lineage.
+          Showing {filtered.length} of {allSites.length} computing sites unified across WLCG
+          catalogues. Click &quot;Inspect Provenance&quot; on any site to audit its source lineage.
         </p>
       </header>
 
@@ -248,17 +254,37 @@ function SitesPage() {
           <thead>
             <tr className="border-b border-rule bg-secondary/40 text-[10px] uppercase tracking-wider text-muted-foreground font-semibold">
               <th className="px-4 py-2.5 text-left">
-                <SortButton label="Canonical Site ID & Name" k="name" {...{ sortKey, sortDir }} onClick={toggleSort} />
+                <SortButton
+                  label="Canonical Site ID & Name"
+                  k="name"
+                  {...{ sortKey, sortDir }}
+                  onClick={toggleSort}
+                />
               </th>
               <th className="px-4 py-2.5 text-left">
-                <SortButton label="Country" k="country" {...{ sortKey, sortDir }} onClick={toggleSort} />
+                <SortButton
+                  label="Country"
+                  k="country"
+                  {...{ sortKey, sortDir }}
+                  onClick={toggleSort}
+                />
               </th>
               <th className="px-4 py-2.5 text-left">
-                <SortButton label="Services" k="services" {...{ sortKey, sortDir }} onClick={toggleSort} />
+                <SortButton
+                  label="Services"
+                  k="services"
+                  {...{ sortKey, sortDir }}
+                  onClick={toggleSort}
+                />
               </th>
               <th className="px-4 py-2.5 text-left">Catalogues</th>
               <th className="px-4 py-2.5 text-left">
-                <SortButton label="Confidence" k="score" {...{ sortKey, sortDir }} onClick={toggleSort} />
+                <SortButton
+                  label="Confidence"
+                  k="score"
+                  {...{ sortKey, sortDir }}
+                  onClick={toggleSort}
+                />
               </th>
               <th className="px-4 py-2.5 text-right">Provenance</th>
             </tr>
@@ -313,7 +339,8 @@ function SitesPage() {
       {/* Pagination Controls */}
       <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
         <div>
-          Showing page <strong>{page}</strong> of <strong>{totalPages}</strong> ({filtered.length} total sites)
+          Showing page <strong>{page}</strong> of <strong>{totalPages}</strong> ({filtered.length}{" "}
+          total sites)
         </div>
         <div className="flex items-center gap-1">
           <button

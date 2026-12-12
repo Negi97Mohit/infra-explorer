@@ -15,18 +15,30 @@ import {
   Menu,
   X,
   ChevronDown,
+  Search,
+  Compass,
+  Radio,
+  Bookmark,
+  BarChart3,
 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { cn } from "@/lib/utils";
+import { providersQueryOptions } from "@/lib/queries";
 
 const PRIMARY_NAV = [
-  { to: "/", label: "Operations Hub", icon: Activity },
-  { to: "/sites", label: "Global Catalogue", icon: Database },
+  { to: "/discover", label: "Discover", icon: Compass },
+  { to: "/search", label: "Literature Search", icon: Search },
+  { to: "/sources", label: "Data Sources", icon: Radio },
+  { to: "/", label: "WLCG Hub", icon: Activity },
+  { to: "/sites", label: "Grid Catalogue", icon: Database },
   { to: "/reconciliation", label: "Reconciliation", icon: GitMerge },
   { to: "/checks", label: "Quality Audit", icon: ShieldCheck },
-  { to: "/data-flow", label: "Architecture", icon: Workflow },
 ] as const;
 
 const SECONDARY_NAV = [
+  { to: "/evaluation", label: "Retrieval Eval", icon: BarChart3 },
+  { to: "/saved", label: "Saved & History", icon: Bookmark },
+  { to: "/data-flow", label: "WLCG Architecture", icon: Workflow },
   { to: "/map", label: "Grid Map", icon: Globe },
   { to: "/data", label: "Raw Snapshots", icon: FileSpreadsheet },
   { to: "/guide", label: "CRIC Guide", icon: BookOpen },
@@ -37,6 +49,10 @@ const SECONDARY_NAV = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const { data: providers } = useQuery({
+    ...providersQueryOptions,
+    staleTime: 60_000,
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -66,9 +82,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Brand Bar */}
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-2.5 lg:px-8">
           <div className="flex items-center gap-3">
-            <Link to="/" className="flex items-center gap-2">
+            <Link to="/discover" className="flex items-center gap-2">
               <span className="font-display text-lg font-black tracking-tight sm:text-xl text-foreground">
-                WLCG <em className="font-normal italic text-accent">CRIC</em>
+                INFRASCAPE <em className="font-normal italic text-accent">· WLCG</em>
               </span>
             </Link>
             <span className="hidden h-4 w-px bg-border sm:inline-block" />
@@ -80,7 +96,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <div className="flex items-center gap-2 sm:gap-3">
             <span className="hidden px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-accent/10 text-accent border border-accent/20 sm:inline-block">
-              828 GOCDB · 1 BDII · 124 OSG
+              {providers
+                ? providers.map((p) => `${p.record_count} ${p.provider.toUpperCase()}`).join(" · ")
+                : "GOCDB · BDII · OSG"}
             </span>
 
             {/* Mobile Hamburger Button */}

@@ -1,0 +1,1206 @@
+{
+  "status": "EXECUTED",
+  "executed_at": "2026-12-11T18:47:57.129885+00:00",
+  "dataset": {
+    "name": "infrascape_hep_retrieval_v1",
+    "version": "1.0.0",
+    "primary_source": "INSPIRE-HEP API (https://inspirehep.net/api/literature)",
+    "corpus_size": 70,
+    "query_count": 12
+  },
+  "configuration": {
+    "embedding_model": "BAAI/bge-small-en-v1.5",
+    "embedding_model_version": "1.5",
+    "embedding_dimensions": 384,
+    "embedding_batch_size": 16,
+    "embedding_sync_latency_ms": 33153,
+    "vector_backend": "sqlite-vec",
+    "sqlite_vec_available": true,
+    "sqlite_vec_version": "v0.1.9",
+    "rrf_k": 60,
+    "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "reranker_top_n": 25
+  },
+  "summary": {
+    "bm25": {
+      "query_count": 12,
+      "recall_at_5": 0.6194,
+      "recall_at_10": 0.7583,
+      "precision_at_5": 0.7333,
+      "mrr": 0.8125,
+      "ndcg_at_10": 0.6322,
+      "retrieval_latency_mean_ms": 44.33,
+      "retrieval_latency_p50_ms": 22.5,
+      "retrieval_latency_p95_ms": 151.75,
+      "reranking_latency_mean_ms": 0.0,
+      "reranking_latency_p95_ms": 0.0,
+      "reranker_applied_queries": 0,
+      "warnings": []
+    },
+    "dense": {
+      "query_count": 12,
+      "recall_at_5": 0.575,
+      "recall_at_10": 0.7417,
+      "precision_at_5": 0.6833,
+      "mrr": 0.8125,
+      "ndcg_at_10": 0.654,
+      "retrieval_latency_mean_ms": 140.33,
+      "retrieval_latency_p50_ms": 100.0,
+      "retrieval_latency_p95_ms": 292.4,
+      "reranking_latency_mean_ms": 0.0,
+      "reranking_latency_p95_ms": 0.0,
+      "reranker_applied_queries": 0,
+      "warnings": [
+        "1 publication(s) lacked abstracts and were embedded from title/metadata."
+      ]
+    },
+    "hybrid": {
+      "query_count": 12,
+      "recall_at_5": 0.575,
+      "recall_at_10": 0.7722,
+      "precision_at_5": 0.6833,
+      "mrr": 0.8611,
+      "ndcg_at_10": 0.656,
+      "retrieval_latency_mean_ms": 100.42,
+      "retrieval_latency_p50_ms": 83.0,
+      "retrieval_latency_p95_ms": 171.8,
+      "reranking_latency_mean_ms": 0.0,
+      "reranking_latency_p95_ms": 0.0,
+      "reranker_applied_queries": 0,
+      "warnings": [
+        "1 publication(s) lacked abstracts and were embedded from title/metadata."
+      ]
+    },
+    "reranked": {
+      "query_count": 12,
+      "recall_at_5": 0.5472,
+      "recall_at_10": 0.7417,
+      "precision_at_5": 0.65,
+      "mrr": 0.8125,
+      "ndcg_at_10": 0.6535,
+      "retrieval_latency_mean_ms": 4045.5,
+      "retrieval_latency_p50_ms": 3768.0,
+      "retrieval_latency_p95_ms": 5600.5,
+      "reranking_latency_mean_ms": 3953.33,
+      "reranking_latency_p95_ms": 5531.9,
+      "reranker_applied_queries": 12,
+      "warnings": [
+        "1 publication(s) lacked abstracts and were embedded from title/metadata."
+      ]
+    }
+  },
+  "per_query": {
+    "bm25": [
+      {
+        "query_id": "q01",
+        "query": "discovery of a scalar boson around 125 GeV by ATLAS at the LHC",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 248.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:2104672",
+          "inspire:1230239",
+          "inspire:1260758",
+          "inspire:1088223",
+          "inspire:1278857"
+        ],
+        "metrics": {
+          "recall_at_5": 0.166667,
+          "recall_at_10": 0.5,
+          "precision_at_5": 0.2,
+          "mrr": 0.25,
+          "ndcg_at_10": 0.157649
+        }
+      },
+      {
+        "query_id": "q02",
+        "query": "evidence for a 125 GeV Higgs boson in proton collisions measured by CMS",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 22.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1260758",
+          "inspire:1608162",
+          "inspire:1124338",
+          "inspire:2104672",
+          "inspire:1278857"
+        ],
+        "metrics": {
+          "recall_at_5": 0.5,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.692008
+        }
+      },
+      {
+        "query_id": "q03",
+        "query": "non-perturbative lattice QCD calculations of low-energy hadronic parameters and strong coupling",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 21.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1721393",
+          "inspire:1391651",
+          "inspire:2148122",
+          "inspire:1754450",
+          "inspire:662983"
+        ],
+        "metrics": {
+          "recall_at_5": 0.6,
+          "recall_at_10": 0.6,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.857197
+        }
+      },
+      {
+        "query_id": "q04",
+        "query": "graph neural networks for charged particle track reconstruction in silicon detectors",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 73.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1788428",
+          "inspire:1842131",
+          "inspire:1698413",
+          "inspire:2148122",
+          "inspire:1851403"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.566839
+        }
+      },
+      {
+        "query_id": "q05",
+        "query": "deep learning and transformer architectures for jet tagging at hadron colliders",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 15.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1788428",
+          "inspire:1698413",
+          "inspire:1851403",
+          "inspire:1331774",
+          "inspire:2136024"
+        ],
+        "metrics": {
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      {
+        "query_id": "q06",
+        "query": "Monte Carlo toolkit for simulating particle interactions with detector geometry",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 9.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:624367",
+          "inspire:593382",
+          "inspire:2631587",
+          "inspire:1842131",
+          "inspire:539264"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.575592
+        }
+      },
+      {
+        "query_id": "q07",
+        "query": "direct search for weakly interacting massive particle dark matter scattering off xenon nuclei",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 28.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1675772",
+          "inspire:1600208",
+          "inspire:752069",
+          "inspire:2646104",
+          "inspire:2122386"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.993795
+        }
+      },
+      {
+        "query_id": "q08",
+        "query": "interferometric detection of gravitational waves from inspiraling binary black holes",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 17.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1421100",
+          "inspire:1469395",
+          "inspire:1626093",
+          "inspire:890114",
+          "inspire:682267"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 1.0
+        }
+      },
+      {
+        "query_id": "q09",
+        "query": "global QCD determination of proton parton distribution functions using neural parameterization",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 27.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1918284",
+          "inspire:1325552",
+          "inspire:1246369",
+          "inspire:1602475",
+          "inspire:1084695"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.772352
+        }
+      },
+      {
+        "query_id": "q10",
+        "query": "long-baseline accelerator neutrino oscillation measurement probing CP violation phase",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 23.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1758272",
+          "inspire:557883",
+          "inspire:1343108",
+          "inspire:1683307",
+          "inspire:913765"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.813251
+        }
+      },
+      {
+        "query_id": "q11",
+        "query": "measurement of top quark pair production cross section at 13 TeV center of mass energy",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 27.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1427785",
+          "inspire:2136024",
+          "inspire:1634843",
+          "inspire:1767671",
+          "inspire:1398582"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.767168
+        }
+      },
+      {
+        "query_id": "q12",
+        "query": "Higgs decay to four leptons via Z boson pair at the Large Hadron Collider",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 22.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1704495",
+          "inspire:662983",
+          "inspire:1608162",
+          "inspire:1119059",
+          "inspire:1676179"
+        ],
+        "metrics": {
+          "recall_at_5": 0.5,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.6,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.390101
+        }
+      }
+    ],
+    "dense": [
+      {
+        "query_id": "q01",
+        "query": "discovery of a scalar boson around 125 GeV by ATLAS at the LHC",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 59.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1224273",
+          "inspire:1124338",
+          "inspire:1260758",
+          "inspire:1333228",
+          "inspire:1088223"
+        ],
+        "metrics": {
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 0.4,
+          "mrr": 0.25,
+          "ndcg_at_10": 0.383843
+        }
+      },
+      {
+        "query_id": "q02",
+        "query": "evidence for a 125 GeV Higgs boson in proton collisions measured by CMS",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 121.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1124338",
+          "inspire:1224273",
+          "inspire:1260758",
+          "inspire:2104672",
+          "inspire:1230266"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.982455
+        }
+      },
+      {
+        "query_id": "q03",
+        "query": "non-perturbative lattice QCD calculations of low-energy hadronic parameters and strong coupling",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 269.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1391651",
+          "inspire:1721393",
+          "inspire:1918284",
+          "inspire:1246369",
+          "inspire:1325552"
+        ],
+        "metrics": {
+          "recall_at_5": 0.4,
+          "recall_at_10": 0.4,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.787848
+        }
+      },
+      {
+        "query_id": "q04",
+        "query": "graph neural networks for charged particle track reconstruction in silicon detectors",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 321.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1788428",
+          "inspire:1698413",
+          "inspire:1842131",
+          "inspire:1851403",
+          "inspire:2148122"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.580187
+        }
+      },
+      {
+        "query_id": "q05",
+        "query": "deep learning and transformer architectures for jet tagging at hadron colliders",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 55.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1698413",
+          "inspire:1851403",
+          "inspire:1842131",
+          "inspire:1837083",
+          "inspire:1788428"
+        ],
+        "metrics": {
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      {
+        "query_id": "q06",
+        "query": "Monte Carlo toolkit for simulating particle interactions with detector geometry",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 45.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:624367",
+          "inspire:593382",
+          "inspire:860172",
+          "inspire:1842131",
+          "inspire:1851403"
+        ],
+        "metrics": {
+          "recall_at_5": 0.5,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.723213
+        }
+      },
+      {
+        "query_id": "q07",
+        "query": "direct search for weakly interacting massive particle dark matter scattering off xenon nuclei",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 259.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:2646104",
+          "inspire:1600208",
+          "inspire:1675772",
+          "inspire:752069",
+          "inspire:2122386"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.847712
+        }
+      },
+      {
+        "query_id": "q08",
+        "query": "interferometric detection of gravitational waves from inspiraling binary black holes",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 69.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1421100",
+          "inspire:890114",
+          "inspire:1188659",
+          "inspire:682267",
+          "inspire:1469395"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.92566
+        }
+      },
+      {
+        "query_id": "q09",
+        "query": "global QCD determination of proton parton distribution functions using neural parameterization",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 79.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1918284",
+          "inspire:1325552",
+          "inspire:1246369",
+          "inspire:1602475",
+          "inspire:1837083"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.71344
+        }
+      },
+      {
+        "query_id": "q10",
+        "query": "long-baseline accelerator neutrino oscillation measurement probing CP violation phase",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 190.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1683307",
+          "inspire:1758272",
+          "inspire:1343108",
+          "inspire:557883",
+          "inspire:913765"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.752259
+        }
+      },
+      {
+        "query_id": "q11",
+        "query": "measurement of top quark pair production cross section at 13 TeV center of mass energy",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 150.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1398582",
+          "inspire:1427785",
+          "inspire:1634843",
+          "inspire:2136024",
+          "inspire:1767671"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.956639
+        }
+      },
+      {
+        "query_id": "q12",
+        "query": "Higgs decay to four leptons via Z boson pair at the Large Hadron Collider",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 67.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1230239",
+          "inspire:1608162",
+          "inspire:1230266",
+          "inspire:1278857",
+          "inspire:1691634"
+        ],
+        "metrics": {
+          "recall_at_5": 0.166667,
+          "recall_at_10": 0.5,
+          "precision_at_5": 0.2,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.194887
+        }
+      }
+    ],
+    "hybrid": [
+      {
+        "query_id": "q01",
+        "query": "discovery of a scalar boson around 125 GeV by ATLAS at the LHC",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 76.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1260758",
+          "inspire:1224273",
+          "inspire:1088223",
+          "inspire:1333228",
+          "inspire:2104672"
+        ],
+        "metrics": {
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.5,
+          "precision_at_5": 0.4,
+          "mrr": 0.333333,
+          "ndcg_at_10": 0.273793
+        }
+      },
+      {
+        "query_id": "q02",
+        "query": "evidence for a 125 GeV Higgs boson in proton collisions measured by CMS",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 112.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1260758",
+          "inspire:1124338",
+          "inspire:2104672",
+          "inspire:1608162",
+          "inspire:1224273"
+        ],
+        "metrics": {
+          "recall_at_5": 0.5,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.770324
+        }
+      },
+      {
+        "query_id": "q03",
+        "query": "non-perturbative lattice QCD calculations of low-energy hadronic parameters and strong coupling",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 85.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1721393",
+          "inspire:1391651",
+          "inspire:1325552",
+          "inspire:1918284",
+          "inspire:1278857"
+        ],
+        "metrics": {
+          "recall_at_5": 0.4,
+          "recall_at_10": 0.6,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.838645
+        }
+      },
+      {
+        "query_id": "q04",
+        "query": "graph neural networks for charged particle track reconstruction in silicon detectors",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 103.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1788428",
+          "inspire:1842131",
+          "inspire:1698413",
+          "inspire:2148122",
+          "inspire:1851403"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.566839
+        }
+      },
+      {
+        "query_id": "q05",
+        "query": "deep learning and transformer architectures for jet tagging at hadron colliders",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 71.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1698413",
+          "inspire:1851403",
+          "inspire:1788428",
+          "inspire:1837083",
+          "inspire:1842131"
+        ],
+        "metrics": {
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      {
+        "query_id": "q06",
+        "query": "Monte Carlo toolkit for simulating particle interactions with detector geometry",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 161.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:624367",
+          "inspire:593382",
+          "inspire:1842131",
+          "inspire:1851403",
+          "inspire:860172"
+        ],
+        "metrics": {
+          "recall_at_5": 0.5,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 0.6,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.719562
+        }
+      },
+      {
+        "query_id": "q07",
+        "query": "direct search for weakly interacting massive particle dark matter scattering off xenon nuclei",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 73.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1675772",
+          "inspire:1600208",
+          "inspire:2646104",
+          "inspire:752069",
+          "inspire:2122386"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.996517
+        }
+      },
+      {
+        "query_id": "q08",
+        "query": "interferometric detection of gravitational waves from inspiraling binary black holes",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 65.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1421100",
+          "inspire:890114",
+          "inspire:1469395",
+          "inspire:1626093",
+          "inspire:1188659"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.960122
+        }
+      },
+      {
+        "query_id": "q09",
+        "query": "global QCD determination of proton parton distribution functions using neural parameterization",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 81.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1918284",
+          "inspire:1325552",
+          "inspire:1246369",
+          "inspire:1602475",
+          "inspire:1842131"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 0.833333,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.759283
+        }
+      },
+      {
+        "query_id": "q10",
+        "query": "long-baseline accelerator neutrino oscillation measurement probing CP violation phase",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 185.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1758272",
+          "inspire:1683307",
+          "inspire:557883",
+          "inspire:1343108",
+          "inspire:913765"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.773373
+        }
+      },
+      {
+        "query_id": "q11",
+        "query": "measurement of top quark pair production cross section at 13 TeV center of mass energy",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 112.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1427785",
+          "inspire:1398582",
+          "inspire:2136024",
+          "inspire:1634843",
+          "inspire:1767671"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.820394
+        }
+      },
+      {
+        "query_id": "q12",
+        "query": "Higgs decay to four leptons via Z boson pair at the Large Hadron Collider",
+        "status": "ok",
+        "reranker_applied": false,
+        "reranker_status": "skipped",
+        "retrieval_latency_ms": 81.0,
+        "reranking_latency_ms": 0.0,
+        "top_k_ids": [
+          "inspire:1608162",
+          "inspire:1704495",
+          "inspire:1230239",
+          "inspire:1230266",
+          "inspire:1119059"
+        ],
+        "metrics": {
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.392751
+        }
+      }
+    ],
+    "reranked": [
+      {
+        "query_id": "q01",
+        "query": "discovery of a scalar boson around 125 GeV by ATLAS at the LHC",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 6145.0,
+        "reranking_latency_ms": 6083.0,
+        "top_k_ids": [
+          "inspire:1278857",
+          "inspire:2104672",
+          "inspire:1124338",
+          "inspire:1088223",
+          "inspire:1230239"
+        ],
+        "metrics": {
+          "recall_at_5": 0.166667,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.2,
+          "mrr": 0.25,
+          "ndcg_at_10": 0.299575
+        }
+      },
+      {
+        "query_id": "q02",
+        "query": "evidence for a 125 GeV Higgs boson in proton collisions measured by CMS",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3768.0,
+        "reranking_latency_ms": 3662.0,
+        "top_k_ids": [
+          "inspire:1124338",
+          "inspire:1278857",
+          "inspire:1224273",
+          "inspire:1608162",
+          "inspire:1260758"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 1.0,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.939093
+        }
+      },
+      {
+        "query_id": "q03",
+        "query": "non-perturbative lattice QCD calculations of low-energy hadronic parameters and strong coupling",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 5155.0,
+        "reranking_latency_ms": 5081.0,
+        "top_k_ids": [
+          "inspire:1721393",
+          "inspire:1391651",
+          "inspire:662983",
+          "inspire:2148122",
+          "inspire:1918284"
+        ],
+        "metrics": {
+          "recall_at_5": 0.4,
+          "recall_at_10": 0.4,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.787848
+        }
+      },
+      {
+        "query_id": "q04",
+        "query": "graph neural networks for charged particle track reconstruction in silicon detectors",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3880.0,
+        "reranking_latency_ms": 3775.0,
+        "top_k_ids": [
+          "inspire:1788428",
+          "inspire:1842131",
+          "inspire:2148122",
+          "inspire:1698413",
+          "inspire:1851403"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.719127
+        }
+      },
+      {
+        "query_id": "q05",
+        "query": "deep learning and transformer architectures for jet tagging at hadron colliders",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3373.0,
+        "reranking_latency_ms": 3290.0,
+        "top_k_ids": [
+          "inspire:1842131",
+          "inspire:662983",
+          "inspire:1602475",
+          "inspire:2104672",
+          "inspire:1704495"
+        ],
+        "metrics": {
+          "recall_at_5": 0.0,
+          "recall_at_10": 0.0,
+          "precision_at_5": 0.0,
+          "mrr": 0.0,
+          "ndcg_at_10": 0.0
+        }
+      },
+      {
+        "query_id": "q06",
+        "query": "Monte Carlo toolkit for simulating particle interactions with detector geometry",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3585.0,
+        "reranking_latency_ms": 3489.0,
+        "top_k_ids": [
+          "inspire:624367",
+          "inspire:593382",
+          "inspire:1842131",
+          "inspire:1411204",
+          "inspire:1788428"
+        ],
+        "metrics": {
+          "recall_at_5": 0.333333,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.4,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.654036
+        }
+      },
+      {
+        "query_id": "q07",
+        "query": "direct search for weakly interacting massive particle dark matter scattering off xenon nuclei",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3751.0,
+        "reranking_latency_ms": 3657.0,
+        "top_k_ids": [
+          "inspire:752069",
+          "inspire:1675772",
+          "inspire:2646104",
+          "inspire:1600208",
+          "inspire:1411204"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.823115
+        }
+      },
+      {
+        "query_id": "q08",
+        "query": "interferometric detection of gravitational waves from inspiraling binary black holes",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3768.0,
+        "reranking_latency_ms": 3696.0,
+        "top_k_ids": [
+          "inspire:1421100",
+          "inspire:1188659",
+          "inspire:1469395",
+          "inspire:890114",
+          "inspire:1626093"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.960122
+        }
+      },
+      {
+        "query_id": "q09",
+        "query": "global QCD determination of proton parton distribution functions using neural parameterization",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3470.0,
+        "reranking_latency_ms": 3390.0,
+        "top_k_ids": [
+          "inspire:1918284",
+          "inspire:1325552",
+          "inspire:1246369",
+          "inspire:1602475",
+          "inspire:2136024"
+        ],
+        "metrics": {
+          "recall_at_5": 0.666667,
+          "recall_at_10": 0.666667,
+          "precision_at_5": 0.8,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.71344
+        }
+      },
+      {
+        "query_id": "q10",
+        "query": "long-baseline accelerator neutrino oscillation measurement probing CP violation phase",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 4200.0,
+        "reranking_latency_ms": 4081.0,
+        "top_k_ids": [
+          "inspire:1683307",
+          "inspire:557883",
+          "inspire:1758272",
+          "inspire:1343108",
+          "inspire:913765"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.813251
+        }
+      },
+      {
+        "query_id": "q11",
+        "query": "measurement of top quark pair production cross section at 13 TeV center of mass energy",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3827.0,
+        "reranking_latency_ms": 3700.0,
+        "top_k_ids": [
+          "inspire:1427785",
+          "inspire:1398582",
+          "inspire:1634843",
+          "inspire:2136024",
+          "inspire:1767671"
+        ],
+        "metrics": {
+          "recall_at_5": 0.833333,
+          "recall_at_10": 1.0,
+          "precision_at_5": 1.0,
+          "mrr": 1.0,
+          "ndcg_at_10": 0.847712
+        }
+      },
+      {
+        "query_id": "q12",
+        "query": "Higgs decay to four leptons via Z boson pair at the Large Hadron Collider",
+        "status": "ok",
+        "reranker_applied": true,
+        "reranker_status": "applied",
+        "retrieval_latency_ms": 3624.0,
+        "reranking_latency_ms": 3536.0,
+        "top_k_ids": [
+          "inspire:1704495",
+          "inspire:1608162",
+          "inspire:1676179",
+          "inspire:1230266",
+          "inspire:1230239"
+        ],
+        "metrics": {
+          "recall_at_5": 0.166667,
+          "recall_at_10": 0.5,
+          "precision_at_5": 0.2,
+          "mrr": 0.5,
+          "ndcg_at_10": 0.284228
+        }
+      }
+    ]
+  }
+}
